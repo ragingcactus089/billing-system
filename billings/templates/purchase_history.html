@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase History</title>
+    <style>
+        
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* CONTAINER */
+body > * {
+    width: 900px;
+    margin: 20px auto;
+}
+
+/* HEADER */
+h2 {
+    text-align: center;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    color: #333;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* HEADER */
+th {
+    background: #edf2f7;
+    color: #333;
+    padding: 10px;
+}
+
+/* CELLS */
+td {
+    padding: 10px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* HOVER */
+tr:hover {
+    background: #f7fafc;
+}
+
+/* LINK BUTTON */
+a {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #4a5568;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+a:hover {
+    background: #2d3748;
+}
+
+/* BACK LINK */
+body > a {
+    display: block;
+    width: 150px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+    </style>
+</head>
+<body>
+
+<h2>Purchase History</h2>
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Total</th>
+<th>Amount Paid</th>
+<th>Balance</th>
+<th>Date</th>
+<th>Details</th>
+</tr>
+
+{% for purchase in purchases %}
+<tr>
+<td>{{ purchase.id }}</td>
+<td>₹ {{ purchase.total_amount }}</td>
+<td>₹ {{ purchase.paid_amount }}</td>
+<td>₹ {{ purchase.balance_amount }}</td>
+<td>{{ purchase.created_at }}</td>
+<td>
+<a href="{% url 'billings:purchase_detail' purchase.id %}">View</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

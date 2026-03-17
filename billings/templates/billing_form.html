@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Billing System</title>
+    <style>
+        
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* MAIN CONTAINER */
+form {
+    background: #ffffff;
+    width: 700px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+h2 {
+    text-align: center;
+    margin-top: 20px;
+    color: #333;
+}
+
+h3 {
+    margin-top: 20px;
+    color: #444;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* INPUTS & SELECT */
+input, select {
+    padding: 8px;
+    margin: 5px 10px 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: auto;
+}
+
+/* PRODUCT ROW */
+.product-row {
+    background: #fafafa;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+
+/* BUTTONS */
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background: #4a5568;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2d3748;
+}
+
+/* ADD PRODUCT BUTTON */
+button[type="button"] {
+    background: #718096;
+}
+
+button[type="button"]:hover {
+    background: #4a5568;
+}
+
+/* SUBMIT BUTTON */
+button[type="submit"] {
+    background: #2f855a;
+}
+
+button[type="submit"]:hover {
+    background: #276749;
+}
+
+/* DENOMINATIONS */
+label {
+    font-weight: 500;
+    color: #333;
+}
+
+/* LINK */
+a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #2b6cb0;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+    </style>
+    
+</head>
+
+<body>
+
+<h2>Billing Page</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+
+<!-- CUSTOMER SECTION -->
+<h3>Customer</h3>
+
+<label>Email:</label>
+<input type="email" name="customer_email" required placeholder="Email ID">
+
+<br><br>
+
+<!-- PRODUCT SECTION -->
+<h3>Bill Section</h3>
+
+<div id="product-container">
+
+    <!-- FIRST ROW -->
+    <div class="product-row">
+
+        <label>Select Product:</label>
+
+        <select name="product_id">
+    {% for product in products %}
+        <option value="{{ product.product_id }}">
+            {{ product.name }} - ₹{{ product.unit_price }} (Stock: {{ product.available_stock }})
+        </option>
+    {% endfor %}
+        </select>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="1" value="1">
+
+        <button type="button" onclick="removeRow(this)">Remove</button>
+
+    </div>
+
+</div>
+
+<br>
+
+<!-- ADD PRODUCT BUTTON -->
+<button type="button" onclick="addProduct()">Add Product</button>
+
+<br><br>
+
+<!-- PAYMENT SECTION -->
+<h3>Payment</h3>
+
+<label>Amount Paid:</label>
+<input type="number" name="paid_amount" required>
+
+<br><br>
+
+<!-- DENOMINATIONS SECTION -->
+<h3>Available Cash Denominations</h3>
+
+{% for d in denominations %}
+
+    <label>{{ d.value }} :</label>
+
+    <input
+        type="number"
+        name="denomination_{{ d.value }}"
+        value="0"
+        min="0"
+    >
+
+    <br><br>
+
+{% endfor %}
+
+<!-- SUBMIT -->
+<button type="submit">Generate Bill</button>
+
+
+</form>
+
+<br>
+
+<a href="/history/">View Purchase History</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function addProduct() {
+
+    const container = document.getElementById("product-container");
+
+    const firstRow = container.children[0];
+
+    const newRow = firstRow.cloneNode(true);
+
+    // Reset quantity
+    newRow.querySelector("input[name='quantity']").value = 1;
+
+    container.appendChild(newRow);
+}
+
+function removeRow(button) {
+
+    const container = document.getElementById("product-container");
+
+    // Prevent deleting last row
+    if (container.children.length > 1) {
+        button.parentElement.remove();
+    }
+}
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bill Result</title>
+    <style>
+        
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* MAIN CONTAINER */
+body > * {
+    width: 900px;
+    margin: 20px auto;
+}
+
+/* CARD SECTIONS */
+h1, h2, p, table, ul {
+    background: #ffffff;
+    padding: 15px 20px;
+    margin: 15px auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* HEADINGS */
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+h2 {
+    color: #444;
+    border-left: 4px solid #4a5568;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* TABLE HEADER */
+th {
+    background: #edf2f7;
+    color: #333;
+    font-weight: bold;
+}
+
+/* TABLE CELLS */
+th, td {
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+/* ROW HOVER */
+tr:hover {
+    background: #f7fafc;
+}
+
+/* TEXT */
+p {
+    font-size: 14px;
+    color: #333;
+}
+
+/* LIST */
+ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* BACK BUTTON */
+a {
+    display: block;
+    width: 200px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 10px;
+    background: #4a5568;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+a:hover {
+    background: #2d3748;
+}
+
+/* WARNING TEXT */
+p[style*="color:red"] {
+    background: #fff5f5;
+    border-left: 4px solid #e53e3e;
+}
+
+    </style>
+</head>
+
+<body>
+
+```
+<h1>Bill Details</h1>
+
+<p><strong>Customer Email:</strong> {{ purchase.customer_email }}</p>
+
+<h2>Purchased Items</h2>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Product ID</th>
+        <th>Product</th>
+        <th>Unit Price</th>
+        <th>Quantity</th>
+        <th>Purchase Price</th>
+        <th>Tax in %</th>
+        <th>Tax Payable for Item</th>
+        <th>Final Price of Item</th>
+    </tr>
+
+    {% for item in purchase.items.all %}
+    <tr>
+        <td>{{item.product.id}}</td>
+        <td>{{ item.product.name }}</td>
+        <td>₹ {{ item.unit_price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹ {{ item.subtotal|floatformat:2 }}</td>
+        <td>{{item.tax_percentage}}%</td>
+        <td>₹ {{ item.tax_amount|floatformat:2}}</td>
+        <td>₹ {{ item.total|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<p><strong>Total price without tax:</strong> ₹ {{ subtotal|floatformat:2 }}</p>
+<p><strong>Total Tax Payable:</strong> ₹ {{ total_tax|floatformat:2 }}</p>
+<p><strong>Net price of Purchased Items:</strong> ₹ {{ purchase.total_amount|floatformat:2}}</p>
+
+<p><strong>Rounded down value of Net Price:</strong> ₹ {{ rounded_total|floatformat:2 }}</p>
+<p><strong>Amount Paid:</strong> ₹ {{ purchase.paid_amount|floatformat:2}}</p>
+
+<p><strong>Balance Payable to Customer:</strong> ₹ {{ purchase.balance_amount|floatformat:2}}</p>
+
+<h2>Returned Denominations</h2>
+
+<ul>
+    {% for note, count in change.items %}
+        <li>₹ {{ note }} × {{ count }}</li>
+    {% empty %}
+        <li>No denominations returned</li>
+    {% endfor %}
+</ul>
+
+{% if remaining > 0 %}
+    <p style="color:red;">
+        Remaining amount that could not be returned: ₹ {{ remaining }}
+    </p>
+{% endif %}
+
+<br>
+
+<a href="/">Back to Billing</a>
+```
+
+</body>
+
+</html>
